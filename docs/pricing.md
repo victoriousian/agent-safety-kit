@@ -1,6 +1,4 @@
-# Pricing Draft
-
-This is a launch draft. Adjust prices after the first users react.
+# Pricing
 
 ## Free
 
@@ -14,7 +12,7 @@ Public repository.
 
 ## Sponsor Pro
 
-Suggested launch price: USD 9-19/month.
+Launch price: USD 19/month.
 
 Private sponsor repository.
 
@@ -28,16 +26,18 @@ Private sponsor repository.
 
 ## Team
 
-Suggested launch price: USD 49-99/month.
+Launch price: USD 99/month.
 
 - private support channel
 - commercial deployment notes
 - team policy templates
 - priority fixes
 
-## Consulting
+## Agent Safety Audit
 
-Suggested launch price: USD 200-1000+ per engagement.
+Early adopter launch price: USD 299 for the first 3-5 customers.
+
+Target normal price after launch: USD 799-1500+ per engagement.
 
 - install audit
 - agent safety review
@@ -49,4 +49,7 @@ Suggested launch price: USD 200-1000+ per engagement.
 GitHub Sponsors is the lightest first payment path. GitHub Marketplace should
 wait until the product can be packaged as a GitHub App, CI check, or SaaS
 integration.
+
+The first revenue goal is not subscription scale. It is 3 paid audits, strong
+testimonials, and a clear list of pro features people actually asked for.
 

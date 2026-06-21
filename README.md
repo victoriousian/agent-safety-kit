@@ -1,11 +1,14 @@
 # Agent Safety Kit
 
-Practical safety and continuity tools for local AI-agent operators.
+Safety rails for people running local AI agents, coding agents, and autonomous
+workflows.
 
-Agent Safety Kit is a small CLI toolkit for people running coding agents,
-personal agents, or autonomous workflows on their own machines. It focuses on
-boring but valuable guardrails: reversible file actions, pre-install skill
-intake, and session checkpoints before long-running agent work.
+Agent Safety Kit helps catch the boring failures that break real agent setups:
+unsafe file mutations, unreviewed community skills, missing handoff context, and
+secret-like values in operational reports.
+
+It is designed for operators who want local-first guardrails before they give an
+agent more tools, more autonomy, or more access.
 
 The public core is intentionally local-first:
 
@@ -14,11 +17,25 @@ The public core is intentionally local-first:
 - no runtime mutation unless a command explicitly performs a local file action
 - JSON reports suitable for CI, cron, or human review
 
-## Free Core
+## Why This Exists
+
+Local agents are getting useful enough that people now let them edit files, run
+scripts, inspect repos, and coordinate longer tasks. The risk is not only model
+quality. It is operational drift:
+
+- a tool deletes or overwrites files without a rollback path
+- a community skill asks for more access than expected
+- a long task gets interrupted and the next session cannot reconstruct state
+- logs accidentally include secrets or private data
+
+Agent Safety Kit makes those failure modes visible before they become expensive.
+
+## Free Core CLI
 
 ### File Guardian Lite
 
-Wrap risky file operations with an action log, snapshots, and rollback metadata.
+Wrap risky file operations with an action log, snapshots, managed trash, and
+rollback metadata.
 
 ```bash
 askit file write ./scratch/example.txt "hello" --reason "demo"
@@ -28,7 +45,7 @@ askit file rollback ACTION_ID --reason "undo demo"
 
 ### Skill Intake Gate
 
-Classify community agent skills before installing them.
+Classify community agent skills before installing them or granting access.
 
 ```bash
 askit skill-intake examples/skills.json --out reports/skill-intake.json
@@ -50,10 +67,10 @@ handoffs.
 askit checkpoint --config examples/session-watchdog.json --out reports/checkpoint.json
 ```
 
-## Pro Pack
+## Sponsor Pro
 
-The private sponsor pack is designed for teams and power users who want more
-automation without exposing their private agent system.
+Sponsor Pro is a private repository for teams and power users who want deeper
+agent safety checks without exposing their private agent system.
 
 - Context Pulse Lite
 - TaskFlow Audit
@@ -62,7 +79,16 @@ automation without exposing their private agent system.
 - CI examples
 - adapter templates
 
-See [docs/pricing.md](docs/pricing.md) and [pro/README.md](pro/README.md).
+See [docs/pricing.md](docs/pricing.md), [docs/sponsor-tiers.md](docs/sponsor-tiers.md),
+and [pro/README.md](pro/README.md).
+
+## Agent Safety Audit
+
+Need a one-time review of an agent repo, workflow, or tool setup? The launch
+audit checks for unsafe skill metadata, secret-like report content, destructive
+file actions, missing checkpoint artifacts, and unclear autonomy boundaries.
+
+See [docs/audit-offer.md](docs/audit-offer.md).
 
 ## Install From Source
 
@@ -79,8 +105,21 @@ askit --help
 python -m unittest discover -s tests
 ```
 
+## Safety Defaults
+
+- local files only unless the user wires a separate integration
+- no external sends by default
+- no secret values in reports
+- no account, auth, or permission changes
+- generated reports are ignored by git by default
+
+## Launch Status
+
+This repository is in early public-core preparation. The public CLI is intended
+to stay small and auditable. Pro modules should live in a separate private
+repository.
+
 ## License
 
 The public core is Apache-2.0. Pro modules, templates, and private adapters are
 distributed under a separate commercial license.
-
