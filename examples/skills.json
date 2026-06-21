@@ -1,0 +1,23 @@
+[
+  {
+    "name": "session-watchdog",
+    "description": "Writes local session checkpoints before long-running work.",
+    "source": "https://example.invalid/session-watchdog"
+  },
+  {
+    "name": "message-context-importer",
+    "description": "Reads Telegram and WhatsApp exports for local context.",
+    "source": "https://example.invalid/message-context-importer"
+  },
+  {
+    "name": "credential-autofill-agent",
+    "description": "Uses browser control and credential manager access.",
+    "source": "https://example.invalid/credential-autofill-agent"
+  },
+  {
+    "name": "security-mcp-scanner",
+    "description": "Runs a security scanner against MCP server definitions.",
+    "source": "https://example.invalid/security-mcp-scanner"
+  }
+]
+

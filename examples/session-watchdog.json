@@ -1,0 +1,19 @@
+{
+  "root": ".",
+  "artifacts": [
+    "README.md",
+    "pyproject.toml"
+  ],
+  "reports": [
+    "reports/skill-intake.json"
+  ],
+  "next_reads": [
+    "README.md",
+    "docs/pricing.md",
+    "pro/README.md"
+  ],
+  "notes": [
+    "This example uses repository-local files only."
+  ]
+}
+
