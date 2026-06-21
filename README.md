@@ -1,5 +1,7 @@
 # Agent Safety Kit
 
+[English](README.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
 Safety rails for people running local AI agents, coding agents, and autonomous
 workflows.
 
